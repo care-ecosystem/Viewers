@@ -65,7 +65,8 @@ RUN ./.docker/compressDist.sh
 
 # Stage 2: Bundle the built application into a Docker container
 # which runs Nginx using Alpine Linux
-FROM nginxinc/nginx-unprivileged:1.27-alpine as final
+# Pinned to the stable 1.30.x branch on the `nginx` as NGINX HTTP/2 RCE set in CERT-EU 2026-022. Requires >= 1.30.7.
+FROM nginx/nginx-unprivileged:1.30-alpine as final
 #RUN apk add --no-cache bash
 ARG PUBLIC_URL=/
 ENV PUBLIC_URL=${PUBLIC_URL}
